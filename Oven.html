@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Ovenix | Crear nueva iglesia</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+  --primary:#0A5DBA;
+  --secondary:#00B3C6;
+  --bg:#F5F7FB;
+  --card:#FFFFFF;
+  --text:#1F2937;
+  --muted:#6B7280;
+  --border:#E5E7EB;
+}
+
+*{box-sizing:border-box;font-family:"Segoe UI",Roboto,Arial,sans-serif}
+
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+}
+
+.container{
+  max-width:1100px;
+  margin:40px auto;
+  padding:30px;
+}
+
+.header{
+  text-align:center;
+  margin-bottom:30px;
+}
+
+/* LOGO HEADER */
+.logo-ovx{
+  width:150px;
+  margin-bottom:12px;
+}
+
+.header h1{margin:10px 0;font-size:34px}
+.header p{color:var(--muted)}
+
+.card{
+  background:var(--card);
+  border-radius:18px;
+  padding:25px;
+  margin-bottom:20px;
+  box-shadow:0 12px 32px rgba(0,0,0,.08);
+}
+
+.card h3{margin-bottom:15px}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:15px;
+}
+
+label{font-size:14px;color:var(--muted)}
+
+input,select{
+  width:100%;
+  padding:12px;
+  border-radius:10px;
+  border:1px solid var(--border);
+  font-size:14px;
+}
+
+input:focus,select:focus{
+  outline:none;
+  border-color:var(--primary);
+}
+
+/* LOGO IGLESIA */
+.logo-drop{
+  margin-top:10px;
+  border:2px dashed var(--border);
+  border-radius:18px;
+  padding:30px;
+  text-align:center;
+  cursor:pointer;
+  background:#FAFBFF;
+  transition:.3s;
+}
+
+.logo-drop:hover{
+  border-color:var(--primary);
+  background:#F0F7FF;
+}
+
+.logo-preview{
+  width:130px;
+  height:130px;
+  object-fit:contain;
+  display:none;
+  margin:auto;
+}
+
+/* PLANES */
+.plans{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:15px;
+}
+
+.plan{
+  padding:22px;
+  border-radius:18px;
+  background:#F8FAFC;
+  border:2px solid transparent;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.plan:hover{transform:translateY(-5px)}
+
+.plan.active{
+  background:linear-gradient(135deg,#0A5DBA,#00B3C6);
+  color:#fff;
+  border-color:#00B3C6;
+}
+
+.plan ul{
+  padding-left:18px;
+  font-size:14px;
+}
+
+.plan small{
+  display:block;
+  margin-bottom:8px;
+  font-size:18px;
+  font-weight:bold;
+}
+
+.plan button{
+  width:100%;
+  margin-top:12px;
+  padding:10px;
+  border:none;
+  border-radius:20px;
+  background:#fff;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+/* CONFIG */
+.config-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:18px;
+}
+
+.config-item{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px;
+  border-radius:14px;
+  border:1px solid var(--border);
+  background:#F9FAFB;
+}
+
+.config-item.disabled{
+  opacity:.45;
+  pointer-events:none;
+}
+
+.toggle{width:46px;height:26px;position:relative}
+.toggle input{display:none}
+
+.slider{
+  position:absolute;inset:0;
+  background:#D1D5DB;
+  border-radius:50px;
+  transition:.3s;
+}
+
+.slider::before{
+  content:"";
+  position:absolute;
+  width:20px;height:20px;
+  left:3px;bottom:3px;
+  background:#fff;border-radius:50%;
+  transition:.3s;
+}
+
+.toggle input:checked + .slider{
+  background:linear-gradient(135deg,var(--primary),var(--secondary));
+}
+.toggle input:checked + .slider::before{
+  transform:translateX(20px);
+}
+
+/* SUMMARY */
+.summary{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:#F1F5F9;
+  padding:18px;
+  border-radius:16px;
+}
+
+.code{
+  font-weight:bold;
+  font-size:16px;
+  background:#E0F2FE;
+  padding:8px 18px;
+  border-radius:22px;
+  color:#0369A1;
+}
+
+/* ACTIONS */
+.actions{
+  display:flex;
+  justify-content:flex-end;
+  gap:15px;
+}
+
+.btn-primary{
+  background:linear-gradient(135deg,var(--primary),var(--secondary));
+  border:none;
+  padding:14px 28px;
+  border-radius:25px;
+  color:#fff;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.btn-secondary{
+  background:#E5E7EB;
+  border:none;
+  padding:14px 28px;
+  border-radius:25px;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<!-- HEADER CON LOGO -->
+<div class="header">
+  <img src="assets/img/Ovenix.png" alt="Logo Ovenix" class="logo-ovx">
+  <h1>Registra tu iglesia</h1>
+
+</div>
+
+<!-- CUENTA -->
+<div class="card">
+<h3>Cuenta de administrador Ovenix</h3>
+<div class="grid">
+  <div>
+    <label>Nombre del administrador</label>
+    <input id="adminNombre" placeholder="Ej: Juan Pérez">
+  </div>
+  <div>
+    <label>Correo electrónico</label>
+    <input id="adminCorreo" type="email" placeholder="admin@iglesia.com">
+  </div>
+  <div>
+    <label>Contraseña</label>
+    <input id="adminPass" type="password">
+  </div>
+  <div>
+    <label>Repetir contraseña</label>
+    <input id="adminPass2" type="password">
+  </div>
+</div>
+</div>
+
+<!-- IGLESIA -->
+<div class="card">
+<h3>Información de la iglesia</h3>
+<div class="grid">
+  <div>
+    <label>Nombre de la iglesia</label>
+    <input id="iglesiaNombre">
+  </div>
+  <div>
+    <label>Denominación</label>
+    <select>
+      <option>Cristiana Evangélica</option>
+      <option>Católica</option>
+      <option>Ortodoxa</option>
+      <option>Pentecostal</option>
+      <option>Bautista</option>
+      <option>Metodista</option>
+      <option>Presbiteriana</option>
+      <option>Adventista</option>
+      <option>No denominacional</option>
+      <option>Otra</option>
+    </select>
+  </div>
+  <div>
+    <label>Año de fundación</label>
+    <input type="number" min="1800" max="2026">
+  </div>
+</div>
+
+<!-- TITULO LOGO -->
+<label style="display:block;margin-top:20px;margin-bottom:8px;font-weight:600;color:#374151">
+  Logo de la iglesia
+</label>
+
+<div class="logo-drop" onclick="document.getElementById('logo').click()">
+  <img id="logoPreview" class="logo-preview">
+  <p id="logoText">Haz clic para subir el logo de la iglesia</p>
+  <input type="file" id="logo" accept="image/*" hidden>
+</div>
+</div>
+
+<!-- PLANES -->
+<div class="card">
+<h3>Membresía</h3>
+<div class="plans">
+
+<div class="plan" onclick="selectPlan(this,'Basico')">
+  <h4>Básico</h4>
+  <small>Gratis</small>
+  <ul>
+    <li>Perfil de iglesia</li>
+    <li>Gestión básica</li>
+  </ul>
+  <button>Seleccionar</button>
+</div>
+
+<div class="plan active" onclick="selectPlan(this,'Avanzado')">
+  <h4>Avanzado</h4>
+  <small>$29.000 / mes</small>
+  <ul>
+    <li>Finanzas</li>
+    <li>Reportes</li>
+    <li>Notificaciones</li>
+  </ul>
+  <button>Seleccionado</button>
+</div>
+
+<div class="plan" onclick="selectPlan(this,'Premium')">
+  <h4>Premium</h4>
+  <small>$49.000 / mes</small>
+  <ul>
+    <li>App móvil</li>
+    <li>Multi-sedes</li>
+    <li>Soporte dedicado</li>
+  </ul>
+  <button>Seleccionar</button>
+</div>
+
+</div>
+</div>
+
+<!-- CONFIG -->
+<div class="card">
+<h3>Configuración inicial</h3>
+<div class="config-grid">
+  <div class="config-item" data-feature="social"><strong>Redes sociales</strong><label class="toggle"><input type="checkbox"><span class="slider"></span></label></div>
+  <div class="config-item" data-feature="notifications"><strong>Notificaciones</strong><label class="toggle"><input type="checkbox"><span class="slider"></span></label></div>
+  <div class="config-item" data-feature="finance"><strong>Finanzas</strong><label class="toggle"><input type="checkbox"><span class="slider"></span></label></div>
+  <div class="config-item" data-feature="multisite"><strong>Multi-sedes</strong><label class="toggle"><input type="checkbox"><span class="slider"></span></label></div>
+  <div class="config-item" data-feature="app"><strong>App móvil</strong><label class="toggle"><input type="checkbox"><span class="slider"></span></label></div>
+</div>
+</div>
+
+<!-- RESUMEN -->
+<div class="card summary">
+  <div>
+    <strong>Código único de la iglesia</strong>
+    <p>Identificador interno Ovenix</p>
+  </div>
+  <div class="code" id="codigo"></div>
+</div>
+
+<div class="actions">
+  <button class="btn-secondary">Cancelar</button>
+  <button class="btn-primary" onclick="registrar()">Registrar en Ovenix</button>
+</div>
+
+</div>
+
+<script>
+let planSeleccionado="Avanzado";
+
+const planes={
+  Basico:["social"],
+  Avanzado:["social","notifications","finance"],
+  Premium:["social","notifications","finance","multisite","app"]
+};
+
+function generarCodigo(){
+  return "OVX-"+Math.random().toString(36).substring(2,8).toUpperCase();
+}
+
+document.getElementById("codigo").innerText=generarCodigo();
+
+function selectPlan(card,plan){
+  document.querySelectorAll(".plan").forEach(p=>p.classList.remove("active"));
+  card.classList.add("active");
+  planSeleccionado=plan;
+  aplicarPlan();
+}
+
+function aplicarPlan(){
+  document.querySelectorAll(".config-item").forEach(item=>{
+    const f=item.dataset.feature;
+    const chk=item.querySelector("input");
+    if(planes[planSeleccionado].includes(f)){
+      item.classList.remove("disabled");
+      chk.checked=true;
+    }else{
+      item.classList.add("disabled");
+      chk.checked=false;
+    }
+  });
+}
+
+const logoPreview=document.getElementById("logoPreview");
+const logoText=document.getElementById("logoText");
+
+logoPreview.src="assets/img/Ovenix.png";
+logoPreview.style.display="block";
+logoText.style.display="none";
+
+document.getElementById("logo").addEventListener("change",e=>{
+  const file=e.target.files[0];
+  if(file){
+    const reader=new FileReader();
+    reader.onload=()=>{
+      logoPreview.src=reader.result;
+      logoPreview.style.display="block";
+      logoText.style.display="none";
+    };
+    reader.readAsDataURL(file);
+  }
+});
+
+function registrar(){
+  alert("Por favor llene el formulario completo 🔥");
+}
+
+aplicarPlan();
+</script>
+
+</body>
+</html>
